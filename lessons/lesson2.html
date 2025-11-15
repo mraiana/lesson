@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        a = Math.floor(Math.random() * 100);
+        b = +prompt("Enter a number between 0 and 99:");
+            while (b !== a) {
+                if (b > a) {
+                    alert("Too high! Try again.");
+                } else if (b < a) {
+                    alert("Too low! Try again.");
+                } else {
+                    alert("Invalid input. Please enter a number between 0 and 99.");
+                }
+                b = +prompt("Enter a number between 0 and 99:");
+}
+
+alert("Congratulations! You guessed the number.");
+        
+    </script>
+</body>
+</html>

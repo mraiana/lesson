@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel = "stylesheet" href="style.css"/>
+</head>
+<body>
+    <form id="signin-form">
+    <h2>Sign in.</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your name..." required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Your email..." required>
+    <label for="message">Password:</label>
+    <input type="password" id="password" name="password" placeholder="Your password..." required>
+    <label for="message">Role:</label>
+    <input type="text" id="role" name="role" placeholder="Your role..." required>
+
+    <button type="submit">Sign in</button>
+  </form>
+
+    <div id = "signin-section">
+    <h3 id="account">Your account</h3>
+    <ul id="account_list"></ul>
+    </div>
+
+    <button id="btn"><a href="lesson.html">Home page</a></button>
+
+  <script>
+    const form = document.getElementById('signin-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const roleInput = document.getElementById('role');
+    const account_list = document.getElementById('account_list');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const userData = {
+        name: nameInput.value,
+        email: emailInput.value,
+        password: passwordInput.value,
+        role: roleInput.value
+      };
+      const item = document.createElement('li');
+        item.innerHTML = `
+            <h3>${userData.name} (${userData.email})</h3>
+            <p>Role: ${userData.role}</p>
+            <small>Password: ${userData.password}</small>`;
+        account_list.appendChild(item);
+        form.reset();
+    });
+
+    
+  </script>
+</body>
+</html>
+</body>
+</html>

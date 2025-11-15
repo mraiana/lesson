@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel = "stylesheet" href="style.css"/>
+</head>
+<body>
+    <h1>Coffee studio</h1>
+    <h3>Welcome to the Coffee Studio page.</h3>
+    <button id="btn">Change.</button>
+
+    <button id="btn"><a href="index.html">Sign in page</a></button>
+
+    <div id="menu"></div>
+
+
+    <form id="feedback-form">
+    <h2>Leave a your feedback.</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your name..." required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Your email..." required>
+    <label for="message">Feedback:</label>
+    <textarea id="message" name="message" rows="5" placeholder="Your feedback..." required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+    <div id = "feedback-section">
+    <h3 id="reviews">Feedback from our clients</h3>
+    <ul id="review_list"></ul>
+    </div>
+
+    <script>
+        const button = document.getElementById('btn');
+        const menu = document.getElementById('menu');
+
+    let mottos = [
+        "Coffee is a hug in a mug.",
+        "Coffee is great.",
+        "Everyday coffee makes your life better.",
+        "Life happens, coffee helps.",
+        "Coffee is always a good idea."
+    ];
+
+    function getRandomMotto() {
+        return mottos[Math.floor(Math.random() * mottos.length)];
+    }
+
+    button.addEventListener('click', () => {
+        const heading = document.querySelector('h3');
+        heading.textContent = getRandomMotto();
+});
+
+    const card = [
+        {
+        name: "Espresso",
+        desc: "A strong, concentrated coffee brewed by forcing hot water through finely-ground beans. It serves as the base for many other drinks.",
+        price: 3.00
+        },
+        {
+        name: "Latte",
+        desc: "Espresso with a large amount of steamed milk and a thin layer of foam.",
+        price: 4.50
+        },
+        {
+        name: "Mocha",
+        desc: "A chocolate-flavored coffee drink with espresso, steamed milk, and chocolate.",
+        price: 5.00
+        }
+    ];
+
+    card.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.classList.add('card');
+
+        div.innerHTML = `
+        <h2 id="name${index}">${item.name}</h2>
+        <p>${item.desc}</p>
+        <p>Price: $${item.price.toFixed(2)}</p>
+        <button id="like${index}" class="like-btn">♡</button>
+        `;
+
+        menu.appendChild(div);
+        const nameEl = div.querySelector(`#name${index}`);
+        const likeBtn = div.querySelector(`#like${index}`);
+        likeBtn.addEventListener('click', () => {
+            likeBtn.style.backgroundColor = "#B22222";
+            nameEl.textContent += " ♡";
+    });
+});
+
+    const form = document.getElementById('feedback-form');
+    const review_list = document.getElementById('review_list');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    const feedback = {
+      name: nameInput.value,
+      email: emailInput.value,
+      message: messageInput.value,
+      date: new Date().toDateString()
+    };
+
+    
+    const item = document.createElement('li');
+    item.innerHTML = `<h3>${feedback.name} (${feedback.email})</h3>
+      <p>${feedback.message}</p>
+      <small>Sent on: ${feedback.date}</small>`;
+
+    review_list.appendChild(item);
+    form.reset();
+  });
+
+  
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Velvet Discography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style4.css"/>
+</head>
+<body>
+    <h1>Red Velvet Discography</h1>
+    <div class="menu" id="gallery-container"></div>
+    <script>
+        function Gallery(title, src, description) {
+            this.title = title;
+            this.src = src;
+            this.description = description;
+        }
+
+       const galleryItems = [
+            new Gallery("Red Velvet - Cosmic", "https://upload.wikimedia.org/wikipedia/en/5/59/Red_Velvet_-_Cosmic.png", "Released on June 24, 2024, containing six tracks including the lead single."),
+            new Gallery("Red Velvet - Chill Kill", "https://upload.wikimedia.org/wikipedia/en/7/71/Red_Velvet_-_Chill_Kill.png", "Released on November 13, 2023, with ten tracks including the title song."),
+            new Gallery("Red Velvet - The ReVe Festival 2022 - Feel My Rhythm", "https://upload.wikimedia.org/wikipedia/en/5/54/Red_Velvet_-_The_ReVe_Festival_2022_-_Feel_My_Rhythm.png", "Released on March 21, 2022, with six tracks including 'Feel My Rhythm'."),
+            new Gallery("Red Velvet - Bloom", "https://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Red_Velvet_-_Bloom_Regular.jpeg/250px-Red_Velvet_-_Bloom_Regular.jpeg", "Released on April 6, 2022, with eleven tracks including the lead single."),
+            new Gallery("Red Velvet - The ReVe Festival 2022 - Birthday", "https://upload.wikimedia.org/wikipedia/en/6/60/Red_Velvet_-_The_ReVe_Festival_2022_-_Birthday.png", "Released on November 28, 2022, with five tracks including 'Birthday'."),
+            new Gallery("Red Velvet - Queendom", "https://upload.wikimedia.org/wikipedia/en/6/63/Red_Velvet_%E2%80%93_Queendom.jpeg", "Released on August 16, 2021, with six tracks including 'Queendom'."),
+            new Gallery("Red Velvet - The ReVe Festival: Finale", "https://upload.wikimedia.org/wikipedia/en/thumb/0/0d/Red_Velvet_-_The_ReVe_Festival_Finale.png/250px-Red_Velvet_-_The_ReVe_Festival_Finale.png", "Released on December 23, 2019, with sixteen tracks including 'Psycho'."),
+            new Gallery("Red Velvet - The ReVe Festival: Day 2", "https://upload.wikimedia.org/wikipedia/en/thumb/1/1b/Red_Velvet_-_The_ReVe_Festival_Day_2.png/250px-Red_Velvet_-_The_ReVe_Festival_Day_2.png", "Released on August 20, 2019, with six tracks including 'Umpah Umpah'."),
+            new Gallery("Red Velvet - The ReVe Festival: Day 1", "https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/Red_Velvet_-_The_ReVe_Festival_Day_1.png/250px-Red_Velvet_-_The_ReVe_Festival_Day_1.png", "Released on June 19, 2019, with six tracks including 'Zimzalabim'."),
+            new Gallery("Red Velvet - Sappy", "https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Red_Velvet_SAPPY_CD_DVD_Cover.jpg/250px-Red_Velvet_SAPPY_CD_DVD_Cover.jpg", "Released on May 29, 2019, with three tracks including 'Sappy'."),
+            new Gallery("Red Velvet - RBB (Really Bad Boy)", "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Red_Velvet_%E2%80%93_RBB.png/250px-Red_Velvet_%E2%80%93_RBB.png", "Released on November 30, 2018, with six tracks including 'RBB (Really Bad Boy)'."),
+            new Gallery("Red Velvet - Summer Magic", "https://upload.wikimedia.org/wikipedia/en/thumb/8/84/Summer_Magic_album_cover.jpg/250px-Summer_Magic_album_cover.jpg", "Released on August 6, 2018, the EP contains seven tracks, including the lead single 'Power Up' and the English version of 'Bad Boy' as a bonus track, making it their first song to be released in English."),
+            new Gallery("Red Velvet - #Cookie Jar", "https://upload.wikimedia.org/wikipedia/en/2/29/Red_Velvet_Cookie_Jar_Album_Cover.jpg", "Released on July 4, 2018, the Japanese EP includes six tracks: the title track 'Cookie Jar'."),
+            new Gallery("Red Velvet - Perfect Velvet", "https://upload.wikimedia.org/wikipedia/en/thumb/d/dd/Perfect_Velvet-cover.jpg/250px-Perfect_Velvet-cover.jpg", "Released on November 17, 2017, the album features twelve tracks, including the lead single 'Peek-A-Boo'."),
+            new Gallery("Red Velvet - The Red Summer", "https://upload.wikimedia.org/wikipedia/en/thumb/e/e3/RedSummerRedVelvet.png/250px-RedSummerRedVelvet.png", "Released on July 9, 2017, the EP contains five tracks, including the lead single 'Red Flavor'.")
+        ];
+
+        const container = document.getElementById("gallery-container");
+        galleryItems.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${item.title}</h3>
+                <img src="${item.src}" alt="${item.title}">
+                <p>${item.description}</p>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
